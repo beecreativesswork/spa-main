@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-hanken), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-hindi: var(--font-tiro-hindi), var(--font-serif);
+}
+
+:root {
+  --bg-paper: #F8F4EC;
+  --bg-paper-light: #FBF8F2;
+  --bg-paper-dark: #EFE8DC;
+  --color-ink: #221B17;
+  --color-ink-muted: #594E46;
+  --color-ink-faint: #85786E;
+  --color-terracotta: #B4532F;
+  --color-terracotta-hover: #983E1D;
+  --color-turmeric: #D6A02B;
+  --color-forest: #121F14;
+  --color-forest-deep: #0D170E;
+  --color-forest-medium: #1B2B1E;
+  --color-forest-light: #263C2B;
+  --border-line: #E2D7C7;
+  --border-line-dark: #243527;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-feature-settings: "opsz" 36;
+}
+
+/* Devanagari font helper */
+.font-hindi {
+  font-family: var(--font-hindi);
+}
+
+/* Subtle 2.5% paper grain overlay */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.025'/%3E%3C/svg%3E");
+}
+
+/* Dotted leader for printed treatment menu */
+.menu-leader {
+  flex-grow: 1;
+  border-bottom: 1.5px dotted rgba(43, 33, 27, 0.35);
+  margin-left: 0.75rem;
+  margin-right: 0.75rem;
+  margin-bottom: 0.35rem;
+  min-width: 1.5rem;
+}
+
+.menu-leader-dark {
+  flex-grow: 1;
+  border-bottom: 1.5px dotted rgba(250, 247, 242, 0.25);
+  margin-left: 0.75rem;
+  margin-right: 0.75rem;
+  margin-bottom: 0.35rem;
+  min-width: 1.5rem;
+}
+
+/* Subtle handmade SVG underline */
+.hand-drawn-underline {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hand-drawn-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 5px;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 12' preserveAspectRatio='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,8 Q25,2 50,7 T100,5' fill='none' stroke='%23B4532F' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* Bespoke Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.75rem;
+  background-color: var(--color-terracotta);
+  color: #FAF7F2;
+  font-weight: 500;
+  border-radius: 3px;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+  font-size: 0.925rem;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-terracotta-hover);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.75rem;
+  background-color: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink);
+  font-weight: 500;
+  border-radius: 3px;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  font-size: 0.925rem;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-ink);
+  color: #FAF7F2;
+}
+
+.btn-secondary-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.75rem;
+  background-color: transparent;
+  color: #FAF7F2;
+  border: 1px solid rgba(250, 247, 242, 0.4);
+  font-weight: 500;
+  border-radius: 3px;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  font-size: 0.925rem;
+}
+
+.btn-secondary-dark:hover {
+  background-color: #FAF7F2;
+  color: #121F14;
+  border-color: #FAF7F2;
+}
+
+/* Custom Luxury Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F3EDE2;
+}
+::-webkit-scrollbar-thumb {
+  background: #C8BDAE;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A39686;
+}
+
+/* Clean accessible focus indicators */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-terracotta);
+  outline-offset: 3px;
+}
+
+/* Floating WhatsApp Button & Subtle Pulse */
+.floating-whatsapp-container {
+  position: fixed;
+  z-index: 35;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 1024px) {
+  .floating-whatsapp-container {
+    right: 24px;
+    bottom: 24px;
+  }
+}
+
+.whatsapp-tooltip {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .floating-whatsapp-container:hover .whatsapp-tooltip,
+  .floating-whatsapp-container:focus-within .whatsapp-tooltip {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes whatsapp-subtle-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.animate-whatsapp-pulse {
+  animation: whatsapp-subtle-pulse 3.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
